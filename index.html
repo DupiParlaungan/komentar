@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Komentar PDF Studio</title>
+    <link rel="stylesheet" href="styles.css" />
+    <link
+      rel="preconnect"
+      href="https://cdnjs.cloudflare.com"
+      crossorigin
+    />
+    <script
+      src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"
+      integrity="sha512-5uLmU9A7aWVyciK1pjF/0HRrgt1JcBuT8bBPfNYnFmZQx3mKZ3/GxPmnFEXeRBOm95pPoEi5uNhiZbhkeQJVCg=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    ></script>
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="branding">
+        <div class="logo">PDF Studio</div>
+        <div class="subtitle">Pembaca & anotator PDF ringan</div>
+      </div>
+      <div class="actions">
+        <label class="file-button">
+          <input type="file" id="fileInput" accept="application/pdf" />
+          Buka PDF lokal
+        </label>
+        <div class="open-remote">
+          <input
+            type="url"
+            id="urlInput"
+            placeholder="Tempel URL PDF (mis. https://...)"
+          />
+          <button id="openUrl">Buka URL</button>
+        </div>
+        <button id="downloadCurrent" class="ghost">Unduh salinan</button>
+      </div>
+    </header>
+
+    <main class="workspace">
+      <aside class="sidebar">
+        <div class="panel">
+          <h3>Navigation</h3>
+          <div class="controls">
+            <button id="prevPage">Sebelumnya</button>
+            <button id="nextPage">Berikutnya</button>
+          </div>
+          <div class="info">
+            Halaman <span id="pageNum">-</span> / <span id="pageCount">-</span>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Tampilan</h3>
+          <label for="zoom">Perbesar / perkecil</label>
+          <input type="range" id="zoom" min="50" max="200" value="100" />
+          <div class="controls">
+            <button id="rotateLeft">Rotasi ⟲</button>
+            <button id="rotateRight">Rotasi ⟳</button>
+          </div>
+        </div>
+        <div class="panel">
+          <h3>Info dokumen</h3>
+          <ul id="docInfo" class="meta"></ul>
+        </div>
+      </aside>
+
+      <section class="viewer">
+        <div id="dropzone" class="dropzone">
+          <div class="hint">Seret & lepas berkas PDF atau gunakan tombol di atas.</div>
+          <canvas id="pdfCanvas"></canvas>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      Dibangun dengan <a href="https://mozilla.github.io/pdf.js/" target="_blank">PDF.js</a>.
+    </footer>
+
+    <script src="main.js"></script>
+  </body>
+</html>

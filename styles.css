@@ -1,0 +1,226 @@
+:root {
+  color-scheme: light;
+  --primary: #2f52e0;
+  --surface: #ffffff;
+  --muted: #6b7280;
+  --border: #e5e7eb;
+  --bg: #f6f7fb;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background: var(--bg);
+  color: #111827;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.app-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px;
+  display: flex;
+  gap: 24px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.branding .logo {
+  font-weight: 700;
+  font-size: 20px;
+}
+
+.branding .subtitle {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.actions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.actions input[type='url'] {
+  width: 320px;
+}
+
+.file-button {
+  position: relative;
+  overflow: hidden;
+  padding: 10px 14px;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(47, 82, 224, 0.2);
+}
+
+.file-button input {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+button,
+input[type='url'],
+input[type='range'] {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  font-size: 14px;
+  background: #fff;
+}
+
+button {
+  cursor: pointer;
+  background: #fff;
+  transition: background 0.2s, transform 0.1s;
+}
+
+button:hover {
+  background: #f2f4ff;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+button.ghost {
+  border-color: transparent;
+  color: var(--primary);
+  font-weight: 600;
+}
+
+.open-remote {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 320px 1fr;
+  gap: 16px;
+  padding: 16px;
+  flex: 1;
+}
+
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.02);
+}
+
+.panel h3 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.controls {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.info {
+  color: var(--muted);
+  font-weight: 600;
+}
+
+.meta {
+  padding-left: 16px;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
+.viewer {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.03);
+  overflow: hidden;
+}
+
+.dropzone {
+  height: 100%;
+  min-height: 480px;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: repeating-linear-gradient(
+      -45deg,
+      rgba(47, 82, 224, 0.05),
+      rgba(47, 82, 224, 0.05) 10px,
+      transparent 10px,
+      transparent 20px
+    ),
+    #f8fafc;
+}
+
+.dropzone.dragover {
+  border: 2px dashed var(--primary);
+}
+
+#pdfCanvas {
+  max-width: 100%;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  box-shadow: 0 10px 32px rgba(0, 0, 0, 0.08);
+}
+
+.hint {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  color: var(--muted);
+  font-weight: 600;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 8px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+}
+
+.app-footer {
+  text-align: center;
+  padding: 16px;
+  color: var(--muted);
+}
+
+.app-footer a {
+  color: var(--primary);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+@media (max-width: 960px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+
+  .actions {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .actions input[type='url'] {
+    width: 100%;
+  }
+}
